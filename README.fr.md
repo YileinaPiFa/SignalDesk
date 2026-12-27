@@ -4,7 +4,9 @@
 
 **[▶ Voir la démo en jeu · Bilibili](https://www.bilibili.com/video/BV1jFSGzvETS/)**
 
-> **Gratuit. Tout usage commercial est interdit. Si vous avez payé, demandez un remboursement et signalez le vendeur.**
+> **[Licence](LICENSE.md) · [Autorisation commerciale](COMMERCIAL.md)**
+>
+> **La version officielle est gratuite. En cas de vente non autorisée, demandez un remboursement et signalez le vendeur.**
 >
 > **Ne republiez pas ce dépôt à l’identique, en miroir ou en archive sur CSDN, Gitee, GitLab ou toute autre plateforme publique de code, de téléchargement ou de publication, même gratuitement ou avec attribution. Partagez le lien original.** [GitHub · YileinaPiFa/SignalDesk](https://github.com/YileinaPiFa/SignalDesk)
 
@@ -12,9 +14,11 @@ Cet outil indépendant de YLNPF Studio permet à un ami de gérer les aiguillage
 
 **v2.2 · 1122 · Windows x64**　[QQ 1819902558](https://qm.qq.com/q/wohYqRYG1G)
 
-## Conditions d’utilisation
+## Licence
 
-Étude et recherche non commerciales, jeu personnel uniquement. L’interdiction commerciale couvre le code, les ressources, le logiciel et les versions modifiées ou renommées, y compris la revente, les accès payants ou par points, les offres groupées payantes et les prestations payantes d’installation, d’hébergement, de régulation ou de relais.
+Les modifications privées non commerciales peuvent rester confidentielles. Toute distribution ou mise à disposition en réseau pour autrui exige la publication gratuite du code source complet correspondant du client et du serveur sous cette licence. Conservez le nom de l’auteur et le lien du dépôt original. Tout usage commercial exige un accord écrit préalable et, à code fermé, une dérogation explicite dans le contrat signé.
+
+[Licence](LICENSE.md) · [Autorisation commerciale](COMMERCIAL.md) · [tsnbaka@Gmail.com](mailto:tsnbaka@Gmail.com) · Discord **ylnpf01**
 
 Les composants tiers conservent leurs licences. Le jeu et les DLC appartiennent à leurs titulaires et sont exclus.
 

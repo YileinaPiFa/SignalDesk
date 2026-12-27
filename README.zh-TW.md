@@ -4,7 +4,9 @@
 
 **[▶ 觀看實機示範 · Bilibili](https://www.bilibili.com/video/BV1jFSGzvETS/)**
 
-> **本程式完全免費，禁止商業使用。若已付費，請立即申請退款並檢舉賣家。**
+> **[專案授權條款](LICENSE.md) · [商業授權申請](COMMERCIAL.md)**
+>
+> **官方原版完全免費。如遇未經授權的轉售，請申請退款並檢舉賣家。**
 >
 > **禁止將本儲存庫原樣轉載、鏡像或打包上傳至 CSDN、Gitee、GitLab 等其他公開程式碼、下載或內容平台，即使免費或註明出處也不例外。請分享原始連結。** [GitHub · YileinaPiFa/SignalDesk](https://github.com/YileinaPiFa/SignalDesk)
 
@@ -12,9 +14,11 @@
 
 **v2.2 · 1122 · Windows x64**　[QQ 1819902558](https://qm.qq.com/q/wohYqRYG1G)
 
-## 使用條款
+## 專案授權條款
 
-僅供非商業學習、研究及個人遊玩。原始碼、素材、程式及修改版均不得商用，包括轉售、收費下載、會員或點數解鎖、搭售、收費安裝、代管、調度與中繼服務。改名或重新包裝亦同。
+允許非商業修改與二次開發，僅供本人自用可不公開原始碼。向他人散布或提供網路服務時，須依本條款免費公開對應的完整用戶端與伺服器端原始碼，保留作者署名與原始儲存庫連結。商用須事先取得書面授權。閉源商用須在簽署的協議中明確取得商用許可及公開原始碼的豁免。
+
+[專案授權條款](LICENSE.md) · [商業授權申請](COMMERCIAL.md) · [tsnbaka@Gmail.com](mailto:tsnbaka@Gmail.com) · Discord **ylnpf01**
 
 第三方元件依各自授權條款使用。遊戲及 DLC 屬各自權利人所有，未隨附。
 

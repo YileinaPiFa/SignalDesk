@@ -4,7 +4,9 @@
 
 **[▶ Watch the gameplay demo · Bilibili](https://www.bilibili.com/video/BV1jFSGzvETS/)**
 
-> **SignalDesk is free. Commercial use is prohibited. If you paid for it, request a refund and report the seller.**
+> **[License](LICENSE.md) · [Commercial licensing](COMMERCIAL.md)**
+>
+> **The official release is free. If sold without authorization, request a refund and report the seller.**
 >
 > **Do not repost, mirror or upload an unchanged copy of this repository, including an archive, to CSDN, Gitee, GitLab or any other public code, download or publishing platform. This applies even if you give credit or charge nothing. Share the original GitHub link instead.** [GitHub · YileinaPiFa/SignalDesk](https://github.com/YileinaPiFa/SignalDesk)
 
@@ -12,9 +14,11 @@ SignalDesk is a third-party dispatch tool by YLNPF Studio. One person drives whi
 
 **v2.2 · 1122 · Windows x64**　[QQ 1819902558](https://qm.qq.com/q/wohYqRYG1G)
 
-## Terms of use
+## License
 
-The source is available for noncommercial study, research and personal gameplay. Commercial use of the original code, assets, software and modified versions is prohibited. This includes resale, paid downloads, access through paid memberships or credits, bundling with paid products, and charging for installation, hosting, dispatch or relay services. Renaming or repackaging the project does not change these restrictions.
+Private noncommercial changes may stay private. Sharing copies or providing network access to others requires free public release of the complete corresponding client and server source under this license. Keep the author credit and original repository link. Commercial use requires prior written approval. Closed commercial use also requires an explicit source disclosure exception in the signed agreement.
+
+[License](LICENSE.md) · [Commercial licensing](COMMERCIAL.md) · [tsnbaka@Gmail.com](mailto:tsnbaka@Gmail.com) · Discord **ylnpf01**
 
 Third-party components retain their own licenses. The game and DLC belong to their respective owners and are not included.
 

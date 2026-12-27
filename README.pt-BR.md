@@ -4,7 +4,9 @@
 
 **[▶ Assistir à demonstração no jogo · Bilibili](https://www.bilibili.com/video/BV1jFSGzvETS/)**
 
-> **Gratuito. Uso comercial proibido. Se você pagou, peça reembolso e denuncie o vendedor.**
+> **[Licença](LICENSE.md) · [Autorização comercial](COMMERCIAL.md)**
+>
+> **A versão oficial é gratuita. Em caso de venda não autorizada, peça reembolso e denuncie o vendedor.**
 >
 > **É proibido republicar este repositório sem alterações, inclusive como espelho ou arquivo compactado, no CSDN, Gitee, GitLab ou em outras plataformas públicas de código, downloads ou conteúdo, mesmo de graça ou com créditos. Compartilhe o link original.** [GitHub · YileinaPiFa/SignalDesk](https://github.com/YileinaPiFa/SignalDesk)
 
@@ -12,9 +14,11 @@ Com esta ferramenta independente do YLNPF Studio, você dirige enquanto outra pe
 
 **v2.2 · 1122 · Windows x64**　[QQ 1819902558](https://qm.qq.com/q/wohYqRYG1G)
 
-## Termos de uso
+## Licença
 
-Apenas para uso pessoal no jogo, estudo e pesquisa sem fins comerciais. A proibição vale para código, recursos, programa e versões modificadas ou renomeadas. Inclui revenda, acesso pago ou por créditos, pacotes pagos e serviços remunerados de instalação, hospedagem, controle de tráfego e retransmissão.
+Alterações pessoais sem fins comerciais podem permanecer privadas. Ao distribuir ou oferecer serviços de rede a terceiros, publique gratuitamente sob esta licença todo o código-fonte correspondente do cliente e do servidor. Preserve a autoria e o link original. O uso comercial exige autorização prévia por escrito e, com código fechado, uma exceção explícita no contrato assinado.
+
+[Licença](LICENSE.md) · [Autorização comercial](COMMERCIAL.md) · [tsnbaka@Gmail.com](mailto:tsnbaka@Gmail.com) · Discord **ylnpf01**
 
 Os componentes de terceiros mantêm suas licenças. O jogo e os DLCs pertencem aos respectivos titulares e não estão incluídos.
 

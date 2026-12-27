@@ -4,7 +4,9 @@
 
 **[▶ Demo im Spiel ansehen · Bilibili](https://www.bilibili.com/video/BV1jFSGzvETS/)**
 
-> **Kostenlos. Kommerzielle Nutzung verboten. Wer bezahlt hat, sollte eine Erstattung verlangen und den Verkäufer melden.**
+> **[Lizenz](LICENSE.md) · [Kommerzielle Lizenz beantragen](COMMERCIAL.md)**
+>
+> **Die offizielle Version ist kostenlos. Bei unbefugtem Verkauf bitte eine Erstattung verlangen und den Verkäufer melden.**
 >
 > **Unveränderte Kopien, Spiegel und Archive dieses Repositorys dürfen auch kostenlos und mit Quellenangabe nicht auf CSDN, Gitee, GitLab oder anderen öffentlichen Code-, Download- oder Publikationsplattformen veröffentlicht werden. Bitte den Originallink teilen.** [GitHub · YileinaPiFa/SignalDesk](https://github.com/YileinaPiFa/SignalDesk)
 
@@ -12,9 +14,11 @@ Mit diesem inoffiziellen Werkzeug von YLNPF Studio fährt eine Person, während 
 
 **v2.2 · 1122 · Windows x64**　[QQ 1819902558](https://qm.qq.com/q/wohYqRYG1G)
 
-## Nutzungsbedingungen
+## Lizenz
 
-Nur für privates Spielen und nicht kommerzielles Lernen und Forschen. Das Verbot gilt für Code, Inhalte, Software und Änderungen, auch unter anderem Namen. Es umfasst Weiterverkauf, Bezahlschranken, Punkte, kostenpflichtige Pakete, Installation, Hosting, Fahrdienstleitung und Vermittlungsdienste gegen Entgelt.
+Private, nicht kommerzielle Änderungen dürfen unveröffentlicht bleiben. Bei Weitergabe oder Netzwerkdiensten für andere ist der vollständige entsprechende Client- und Serverquellcode unter dieser Lizenz kostenlos zu veröffentlichen. Urheber und Originallink beibehalten. Kommerzielle Nutzung erfordert vorherige schriftliche Zustimmung, bei geschlossenem Code zusätzlich eine ausdrückliche Ausnahme im unterzeichneten Vertrag.
+
+[Lizenz](LICENSE.md) · [Kommerzielle Lizenz beantragen](COMMERCIAL.md) · [tsnbaka@Gmail.com](mailto:tsnbaka@Gmail.com) · Discord **ylnpf01**
 
 Für Drittkomponenten gelten eigene Lizenzen. Spiel und DLC gehören ihren Rechteinhabern und sind nicht enthalten.
 
