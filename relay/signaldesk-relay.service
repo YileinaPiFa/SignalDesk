@@ -1,0 +1,30 @@
+[Unit]
+Description=SignalDesk multiplayer relay
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/signaldesk-relay
+ExecStart=/usr/bin/node /opt/signaldesk-relay/server.cjs
+Environment=PUBLIC_ORIGIN=https://trainsimworldpanel.ylnpf.cn
+Environment=TRUST_PROXY=1
+Environment=MAX_ROOMS=250
+Environment=MAX_CONNECTIONS=1250
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_UNIX
+MemoryMax=384M
+CPUQuota=80%
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

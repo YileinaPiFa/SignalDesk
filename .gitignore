@@ -1,0 +1,15 @@
+deps/
+dist/
+*.zip
+*.exe
+*.dll
+*.pem
+*.key
+*.pfx
+*.p12
+.env
+.env.*
+__pycache__/
+*.log
+*.tsv
+node_modules/
