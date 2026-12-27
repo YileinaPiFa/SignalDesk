@@ -1,67 +1,50 @@
-# SignalDesk · 模拟列车世界调度台
+# SignalDesk · Dispatch panel for Train Sim World 6 and 7
 
-**本程序完全免费，禁止用于任何商业活动。** 如果你花钱购买了本程序，请立即申请退款并举报。反馈及交流请加入 [官方 QQ 群 1819902558](https://qm.qq.com/q/wohYqRYG1G)。
+**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md)
 
-SignalDesk 是 YLNPF Studio 为《模拟列车世界》Train Sim World 6 / 7 制作的第三方调度工具。司机可以在电脑上驾驶，朋友可以在另一台电脑或手机上查看线路、排列进路、操作道岔和信号。
+**[▶ Watch the gameplay demo · Bilibili](https://www.bilibili.com/video/BV1jFSGzvETS/)**
 
-当前版本为 **v2.2（内部版本 1122）**，游戏端支持 Windows x64。
+> **SignalDesk is free. Commercial use is prohibited. If you paid for it, request a refund and report the seller.**
+>
+> **Do not repost, mirror or upload an unchanged copy of this repository, including an archive, to CSDN, Gitee, GitLab or any other public code, download or publishing platform. This applies even if you give credit or charge nothing. Share the original GitHub link instead.** [GitHub · YileinaPiFa/SignalDesk](https://github.com/YileinaPiFa/SignalDesk)
 
-## 使用限制
+SignalDesk is a third-party dispatch tool by YLNPF Studio. One person drives while a friend sets points and signals from a phone or another computer.
 
-本仓库公开项目源码，供非商业学习、研究和个人游戏体验使用。**禁止将 SignalDesk 的原创代码、程序、资源或其修改版本用于商业活动。** 禁止的情形包括但不限于以下几种。
+**v2.2 · 1122 · Windows x64**　[QQ 1819902558](https://qm.qq.com/q/wohYqRYG1G)
 
-- 出售、倒卖、付费下载或以会员、积分等形式变相收费。
-- 将本项目捆绑到收费模组、整合包、软件或其他商业产品中。
-- 使用本项目提供收费安装、代搭建、远程调度或中继服务。
-- 更名、修改或重新打包后用于上述商业活动。
+## Terms of use
 
-第三方组件、游戏及 DLC 的权利归各自权利人所有。第三方组件适用各自的许可条款。本仓库不包含游戏本体或 DLC。
+The source is available for noncommercial study, research and personal gameplay. Commercial use of the original code, assets, software and modified versions is prohibited. This includes resale, paid downloads, access through paid memberships or credits, bundling with paid products, and charging for installation, hosting, dispatch or relay services. Renaming or repackaging the project does not change these restrictions.
 
-## 主要功能
+Third-party components retain their own licenses. The game and DLC belong to their respective owners and are not included.
 
-| 功能 | 用法 |
-| --- | --- |
-| 线路地图 | 查看轨道、信号、道岔和部分线路的站台，支持拖动、缩放和跟随列车。 |
-| 设备操作 | 查看岔位和锁闭状态，切换道岔、信号灯和支持的平交道口。 |
-| A* 进路规划 | 在地图上选择终点，先预览路线，再确认执行。支持偏离提示和重新规划。 |
-| 信号适配 | 支持预设参数、自动识别和手动输入，学习结果保存在游戏电脑上。 |
-| 多端协作 | 可通过桌面面板、本机浏览器、局域网设备或远程邀请操作地图。 |
-| CTC 试验页面 | 查看车辆位置和进路占用等信息。当前以原版地图为主要维护对象。 |
+## Features
 
-不同线路和车型的支持程度会有差异。灯色变化不能证明游戏已锁闭进路。自动试切、一路绿灯和进路办理可能影响其他车辆，建议先在自由驾驶中测试。仅供模拟游戏使用。
+- Pan and zoom the map, follow your train, view platforms on supported routes, check point locks and operate points, signals and supported level crossings.
+- Select a destination, preview the A* route and confirm before applying it. The map can detect deviations and replan. Signal presets, automatic detection and manual input are supported. Learned settings stay on the game PC.
+- The experimental CTC view shows vehicle positions and route occupancy where available. Development focuses on the main map.
 
-## 快速开始
+For simulation only. Support varies by route and vehicle. A green signal does not confirm route locking. Automatic signal tests, green-wave mode and route setting can affect other trains. Try them in Free Roam first.
 
-1. 退出游戏，运行安装器，选择包含 `WindowsNoEditor` 的 TSW6 或 TSW7 游戏目录。已有 UE4SS 时请先检查冲突，避免覆盖其他模组。
-2. 启动游戏并进入线路，在游戏电脑上打开 [本机地图](http://127.0.0.1:28761/)。桌面面板也可以同时使用。
-3. 点击地图标记或从列表选择设备。轻点地图空白处收起操作面板。
-4. 需要用手机操作时，在安装器中启用局域网控制，然后在本机页面点击「局域网」查看地址。局域网访问无需配对，请仅在可信网络中开启。
+## Getting started
 
-### 邀请朋友远程调度
+1. Close the game. Run the installer and select the TSW 6 or 7 folder containing `WindowsNoEditor`. Check for existing UE4SS mods before installing.
+2. Load a route and open the [local map](http://127.0.0.1:28761/) on the game PC. The desktop panel can run alongside it. Select a marker or list item, then tap empty space to collapse the controls.
+3. For phone access, enable LAN control in the installer and select **局域网** on the game PC to see the address. LAN access requires no pairing. Use it only on trusted networks.
 
-游戏启动后，客户端默认连接中继服务获取配对码。可在本机「远程调度」中关闭，远程功能无需开启局域网控制。
+### Invite a remote dispatcher
 
-- **司机**打开「远程调度」，选择「复制邀请」或「复制配对码」。邀请链接中包含一次性配对码，请私下发送。
-- **调度员**打开邀请链接即可发出申请，或访问 [远程调度平台](https://trainsimworldpanel.ylnpf.cn/) 手动输入 12 位配对码和昵称。
-- **司机**核对双方显示的标识，在游戏电脑的弹窗中批准。配对码有效期为 10 分钟，申请超过 45 秒未批准即失效。
+The client contacts the relay at startup by default. You can disable this under **远程调度** on the game PC. Remote dispatch works independently of LAN access. Use **复制邀请** to privately share a single-use link or **复制配对码** to copy just the code.
 
-同一游戏电脑一次允许一名远程调度员，本机及已启用的局域网设备仍可操作。点击「立即收回」可结束授权。已经执行的操作不会自动撤销，请同时检查「一路绿灯」等持续功能。远程通信通过 HTTPS 中继，服务端能看到连接 IP、传输的游戏状态和调度指令。
+Opening the link requests control automatically. Alternatively, enter a nickname and the 12-digit code on the [pairing page](https://trainsimworldpanel.ylnpf.cn/). Codes expire after 10 minutes. Compare the identifiers on both screens and approve the Windows prompt within 45 seconds.
 
-## 源码与构建
+One remote dispatcher can connect at a time. Local and LAN controls remain available. **立即收回** revokes access but does not undo commands. Check ongoing modes such as **一路绿灯**. The HTTPS relay can see IP addresses, game data and commands.
 
-| 目录或文件 | 内容 |
-| --- | --- |
-| [Scripts](SignalDesk-Source/Scripts/) | UE4SS 入口、游戏状态读取、信号和道岔控制 |
-| [WebUI](SignalDesk-Source/WebUI/) | 本地服务、远程客户端、完整地图、A*、驾驶页面及 CTC |
-| [Desk.cs](SignalDesk-Source/Desk.cs) | Windows 桌面面板 |
-| [Setup.cs](SignalDesk-Source/Setup.cs) 和 [Bundle.cs](SignalDesk-Source/Bundle.cs) | 安装、卸载、资源打包与校验 |
-| [relay](relay/) | 远程配对网页、调度地图、Node.js 中继服务和部署配置 |
+## Source and build
 
-### 构建 Windows 安装器
+[Game scripts](SignalDesk-Source/Scripts/) · [Web UI and A*](SignalDesk-Source/WebUI/) · [Desktop panel](SignalDesk-Source/Desk.cs) · [Installer](SignalDesk-Source/Setup.cs) · [Bundle verification](SignalDesk-Source/Bundle.cs) · [Relay](relay/)
 
-本仓库包含项目源码。构建还需单独准备对应的 `SignalDesk-Dependencies.zip`，其中包括 UE4SS、UEHelpers、Python 3.12 嵌入式运行库及许可文件。**仅下载 GitHub 源码 ZIP 不能直接安装。**
-
-将依赖解压到仓库根目录，保持以下结构。构建会打包整个 `deps` 目录，请勿放入个人配置或其他无关文件。
+The GitHub source ZIP is not an installer. Extract the separate `SignalDesk-Dependencies.zip` at the repository root. It contains UE4SS, UEHelpers, embedded Python 3.12 and license files. Everything under `deps` is packaged, so keep personal files out.
 
 ```text
 SignalDesk/
@@ -76,14 +59,12 @@ SignalDesk/
 └── relay/
 ```
 
-在装有 .NET Framework 4.x 64 位 C# 编译器的 Windows 电脑上，从仓库根目录运行以下命令。
+Run the following command from the repository root on Windows with the 64-bit .NET Framework 4.x C# compiler. The build generates a fresh resource encryption key and writes an unsigned installer to `SignalDesk-Source/dist/SignalDesk-Setup.exe`.
 
 ```powershell
 .\SignalDesk-Source\build.cmd
 ```
 
-输出为 `SignalDesk-Source\dist\SignalDesk-Setup.exe`。本地构建会生成新的资源加密密钥，默认不签名。更多细节见 [客户端说明](SignalDesk-Source/README.md)。
+[Dispatch panel for Train Sim World 6 and 7](SignalDesk-Source/README.md) · [Node.js](relay/README.txt)
 
-### 自行部署中继
-
-使用 Node.js 20 或更高版本，在仓库根目录运行 `node relay/server.cjs` 可启动本地测试服务。公网部署请先阅读 [服务端说明](relay/README.txt)，替换示例中的域名、证书路径和客户端服务地址。请勿公开游戏电脑的本地管理端口。
+For a local relay test, run `node relay/server.cjs` with Node.js 20 or later. For public deployment, update the domain, certificate paths and client endpoint. Keep the game PC’s management port private.
