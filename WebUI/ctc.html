@@ -1,0 +1,236 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignalDesk · CTC 调度集中</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060b10;color:#dbe9eb;font:14px system-ui,"Microsoft YaHei",sans-serif;--line:#27353d;--green:#54e6bb;height:100dvh;display:flex;flex-direction:column}header,footer,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer,aside{background:#101921}header,footer{padding:12px 16px;border-bottom:1px solid var(--line)}header b{font-size:20px;letter-spacing:2px;color:var(--green)}header span{margin-left:auto}small,footer{color:#98adb9;font-size:12px}button,input,a{background:#172630;color:#dbe9eb;border:1px solid #344854;border-radius:5px;padding:8px 10px;font:inherit;text-decoration:none;cursor:pointer}button:hover,a:hover,.on{color:var(--green);border-color:var(--green)}button:disabled{opacity:.4;cursor:default}main{display:grid;grid-template-columns:minmax(0,1fr) 310px;flex:1;min-height:0}section{position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#0d1821,#050a10)}canvas{width:100%;height:100%;touch-action:none;display:block}nav{position:absolute;left:12px;top:12px;right:10px}aside{border-left:1px solid var(--line);padding:14px;overflow:auto}h3{font-size:13px;letter-spacing:1px;color:#a7c2cd;margin:0 0 10px}article{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px;line-height:1.8;overflow-wrap:anywhere}input{width:100%;margin-bottom:5px}#list button{width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}#list button span{white-space:nowrap}#status{position:absolute;bottom:12px;left:12px;max-width:90%;background:#0a121ce6;color:#f4d27b;padding:8px;pointer-events:none}#plan{color:#ffdc84}#execute{background:#175346}footer{border-top:1px solid var(--line);gap:16px}#info{font-variant-numeric:tabular-nums}#stats{color:var(--green)}@media(max-width:800px){main{grid-template-columns:1fr;grid-template-rows:55% 45%}header,footer{padding:6px 9px;font-size:11px;gap:6px}header b{font-size:15px}aside{border-top:1px solid var(--line);padding:9px}button,a{padding:6px;font-size:12px}article{margin-bottom:7px;padding-bottom:7px}nav{top:6px;left:6px}}@media(orientation:landscape) and (max-height:520px){main{grid-template-columns:1fr 240px;grid-template-rows:1fr}footer{display:none}}
+</style>
+<header><b>CTC</b> 调度集中　<strong id="route">连接中</strong><span id="stats"></span><a href="/">返回地图</a></header>
+<main><section><canvas></canvas><nav><button id="home">玩家位置</button><button id="fit">全线</button><button id="plus">＋</button><button id="minus">－</button><button id="labels" class="on">编号</button><button id="fleet" class="on">车辆</button></nav><div id="status">正在读取游戏…</div></section>
+<aside><article><h3>进路办理</h3><div id="plan">选择始端信号，再选择终端信号</div><div class="row"><button id="start">设为始端</button><button id="end">设为终端</button><button id="cancel">取消预览</button><button id="execute" disabled>确认办理</button></div></article>
+<article><h3>设备单操</h3><div id="info">点击图标或从列表选择设备</div><div class="row" id="ops"></div></article>
+<div class="row"><button id="signals" class="on">信号</button><button id="turns">道岔</button><button id="cars">车辆</button></div><input id="search" placeholder="搜索编号 · 默认按距图心排序"><div id="list"></div></aside></main>
+<footer><span style="color:#ff6271">▰ 已分配进路有占用</span><span style="color:#6ad9ff">▬ 车辆</span><span style="color:#ffdc84">━ 预览</span><span style="color:white">━ 已执行</span><span>◇ 道岔　？占用未知</span><span>辅助调度 · 不替代游戏联锁</span></footer>
+<script>
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+
+const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),g=cv.getContext('2d')
+function saved(k){try{return JSON.parse(localStorage.getItem(k))}catch{}}
+function kindKey(r,n){return 'desk.kind.1:'+r+':'+n}
+let data,graph,world,sel='',tab='S',center=[0,0],k=.013,devices=[],hits=[],src,plan,busy=false,ok=false,showNames=true,showCars=true,edges=[],byId=new Map(),nodes=new Map(),last='',generation=0
+const color={Stop:'#ff4559',Clear:'#45efa4',Approach:'#ffcf55'},nameOf=r=>r[0]==='V'?'车辆 '+r[1].slice(-6):r[2].split('/')[0]
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+function report(s){$('status').textContent=s}
+async function api(body){
+ let res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Desk':'1'},body:JSON.stringify(body)})
+ if(!res.ok)throw Error('连接失败 '+res.status)
+ let d=await res.json();if(d.error)throw Error(d.error);return d
+}
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+function index(d){
+ graph=d;byId.clear();nodes.clear()
+ edges=d.links.map(([id,a,b],i)=>{
+ const [x,y,u,v,h,l]=d.rails[i],xy=t=>[d.px+x+t*(h+t*(u-x-h)),d.py+y+t*(l+t*(v-y-l))]
+ for(let j=0;j<2;j++){let raw=d.links[i][4+j];if(raw)nodes.set(raw.split(',')[0],xy(j))}
+ let e={id,xy,p:xy(0),q:xy(1),mid:[d.px+x+h/2,d.py+y+l/2]};byId.set(id,e);return e})
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+}
+function point(r){
+ if(r[0]==='V')return [+r[2],+r[3]]
+ if(r[0]==='J'&&nodes.has(r[16]))return nodes.get(r[16])
+ if(r[0]==='S'&&r[16]){let [id,t]=r[16].split(',');if(byId.has(id))return byId.get(id).xy(+t)}
+ if(r[14]!==''&&r[15]!=='')return [data.px+Number(r[14]),data.py+Number(r[15])]
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+}
+function upd(d){
+ if(world!==d.world){world=d.world;generation++;graph=plan=src=null;edges=[];nodes.clear();byId.clear();sel='';center=[d.px,d.py];last='';report('正在加载线路…')}
+ data=d;ok=true
+ devices=[...d.rows,...d.vehicles.map(v=>['V',...v])]
+ $('route').textContent=d.route==='FrontendLevel'?'等待进入线路':({KolnAachenMap:'科隆 — 亚琛',MunichAugsburgMap:'慕尼黑 — 奥格斯堡',TrainingCentreMap:'训练中心',BerninaLineMap:'伯尔尼纳线',ArosaMap:'阿罗萨线'}[d.route]||d.route)
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ let n=d.rows.filter(r=>r[0]==='S').length
+ $('stats').textContent=n+' 信号 · '+(d.rows.length-n)+' 道岔 · '+d.vehicles.length+' 辆 · '+Object.values(d.occupation).filter(x=>x>0).length+' 进路有占用'
+ render()
+}
+const get=id=>devices.find(r=>r[1]===id),dist=p=>p?Math.hypot(p[0]-center[0],p[1]-center[1])/100:Infinity
+function desc(r){
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ if(r[0]==='V')return (Math.abs(r[4])*3.6).toFixed(1)+' km/h'
+ if(r[0]==='J')return '岔位 '+r[4]+' · '+(r[3]==='JunctionLeverUnlocked'?'未锁':r[3]==='Moving'?'转换中':'锁闭')
+ let o=data.occupation[r[1]]
+ return ({Stop:'红',Clear:'绿',Approach:'黄'}[r[3]]||r[3])+' · '+(o==null?'占用？':o?'占用 '+o:'进路计数 0')
+}
+function choose(id,move){
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ sel=id;let r=get(id),p=r&&point(r);if(move&&p){center=p;k=Math.max(k,.022)}render()
+}
+function render(){
+ let r=get(sel),j=r?.[0]==='J',s=r?.[0]==='S'
+ $('info').textContent=r?nameOf(r)+'　'+desc(r)+(s?' · 进路 '+(r[4]==='-1'?'未分配':r[4]):r[0]==='V'?' · 编组长 '+Math.round(r[5])+' m':''):'点击图标或从列表选择设备'
+ $('start').disabled=true
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ $('end').disabled=$('start').disabled||!src||src===sel
+ $('execute').title='';$('execute').disabled=busy||!ok||!plan||!!plan.done||!!plan.manual.length
+ if(plan&&!plan.done&&!busy&&ok){
+ }
+ $('cancel').disabled=true
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ let ops=$('ops'),sig=JSON.stringify([sel,r?.[3],r?.[4],r?.[7],busy,ok])
+ if(ops.dataset.sig!==sig){
+ ops.dataset.sig=sig;ops.replaceChildren()
+ function add(t,a,v,enabled){let b=document.createElement('button');b.textContent=t;b.disabled=!ok||busy||!enabled;b.onclick=()=>single(a,v);ops.append(b)}
+ if(j)add('转换道岔','toggle',r[4],r[3]==='JunctionLeverUnlocked'&&['2','3','4'].includes(r[5]))
+ if(s)for(let [m,t] of [['Stop','红灯'],['Approach','黄灯'],['Clear','绿灯'],['restore','还原']])add(t,m==='restore'?m:'aspect',m==='restore'?'0':m,r[7].split(',').includes(m))
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ }
+ $('plan').textContent=plan?plan.label+($('execute').disabled&&!busy&&!plan.done&&$('execute').title?' · '+$('execute').title:''):src?'始端 '+nameOf(get(src)||['','','?'])+' · 请选择终端':'选择始端信号，再选择终端信号'
+ let q=$('search').value.toLowerCase(),items=devices.filter(r=>r[0]===tab&&nameOf(r).toLowerCase().includes(q)).map(r=>[r,dist(point(r))]).sort((a,b)=>a[1]-b[1]).slice(0,100)
+ let key=items.map(([x])=>x[1]+desc(x)).join('|')+tab
+ if(last!==key){last=key;$('list').replaceChildren(...items.map(([x])=>{let b=document.createElement('button'),a=document.createElement('span');b.textContent=nameOf(x);a.textContent=desc(x);a.style.color=color[x[3]]||'#a9c4d4';b.append(a);b.onclick=()=>choose(x[1],true);return b}))}
+ draw()
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+}
+function draw(){
+ const w=cv.clientWidth,h=cv.clientHeight,z=Math.min(2,devicePixelRatio)
+ if(cv.width!==Math.round(w*z)||cv.height!==Math.round(h*z)){cv.width=w*z;cv.height=h*z}
+ g.setTransform(z,0,0,z,0,0);g.clearRect(0,0,w,h);hits=[]
+ const at=([x,y])=>[(x-center[0])*k+w/2,(y-center[1])*k+h/2]
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ g.strokeStyle='#172733';g.lineWidth=.55;g.beginPath()
+ for(let i=0;i<w;i+=48){g.moveTo(i,0);g.lineTo(i,h)}
+ for(let i=0;i<h;i+=48){g.moveTo(0,i);g.lineTo(w,i)}g.stroke()
+ if(!data)return
+ g.lineWidth=k>.01?2:1;g.strokeStyle='#687986';g.beginPath()
+ for(let e of edges){
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ let [x,y]=at(e.p),[u,v]=at(e.q),[a,b]=at(e.mid)
+ if(Math.max(x,u,a)<0||Math.max(y,v,b)<0||Math.min(x,u,a)>w||Math.min(y,v,b)>h)continue
+ g.moveTo(x,y);g.quadraticCurveTo(a,b,u,v)
+ }g.stroke()
+ if(plan){g.beginPath();for(let p of plan.points)g.lineTo(...at(p));g.strokeStyle=plan.done?'white':'#ffd263';g.lineWidth=4;g.stroke()}
+ let labels=new Set()
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ g.font='12px Consolas,monospace';g.lineWidth=1.6
+ for(let r of devices){
+ let p=point(r);if(!p)continue
+ let [x,y]=at(p);if(x<0||y<0||x>w||y>h)continue
+ let [type,id]=r,chosen=id===sel||id===src
+ if(type==='V'&&!showCars&&!chosen)continue
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ let size=k<.002?2:k<.01?3:5
+ if(type==='S'&&r[16]){let [key,t,dir]=r[16].split(','),e=byId.get(key)
+ if(e&&k>.003){let [u,v]=at(e.xy(+t+.001)),a=Math.atan2(v-y,u-x)+(+dir?Math.PI:0)
+ g.beginPath();g.moveTo(x,y);x-=Math.sin(a)*10;y+=Math.cos(a)*10;g.lineTo(x,y);g.strokeStyle='#99aeb7';g.stroke()}}
+ hits.push([x,y,id])
+ if(type==='S'&&data.occupation[id]>0){g.fillStyle='#ff425d';g.fillRect(x-8,y+7,16,3)}
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ g.fillStyle=type==='V'?'#6ad9ff':type==='J'?(r[3]==='JunctionLeverUnlocked'?'#c9d5db':'#ffbd51'):color[r[3]]||'#8596a4'
+ g.strokeStyle='#08131a';g.beginPath()
+ if(type==='J'){g.moveTo(x-size,y);g.lineTo(x,y-size);g.lineTo(x+size,y);g.lineTo(x,y+size);g.closePath()}
+ else if(type==='V')g.rect(x-size,y-size*.6,size*2,size*1.2)
+ else g.arc(x,y,size,0,7)
+ g.fill();g.stroke()
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ if(chosen){g.beginPath();g.arc(x,y,13,0,7);g.strokeStyle='#ffd263';g.stroke()}
+ let slot=Math.floor(x/68)+'/'+Math.floor(y/24)
+ if(chosen||showNames&&k>.014&&!labels.has(slot)&&type!=='V'){
+ labels.add(slot);g.fillStyle=chosen?'#ffdc84':'#ccd6db';g.strokeStyle='#060b10';g.lineWidth=3
+ let title=type==='J'?('岔'+(r[2].match(/\d+/)?.[0]||id.slice(-4))+'·'+r[4]):nameOf(r)
+ g.strokeText(title,x+6,y-7);g.fillText(title,x+6,y-7);g.lineWidth=1.6}
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ }
+ let [x,y]=at([data.px,data.py]);g.strokeStyle='#54e6bb';g.beginPath();g.arc(x,y,10,0,7);g.stroke()
+ let m=10**Math.floor(Math.log10(150/(k*100)));g.fillStyle='#a8c1ca';g.fillRect(w-20-m*100*k,h-16,m*100*k,2);g.fillText(m+' m',w-65,h-23)
+}
+function zoom(f,x=cv.clientWidth/2,y=cv.clientHeight/2){
+ let n=Math.min(.24,Math.max(.000015,k*f))
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ center=[center[0]+(x-cv.clientWidth/2)*(1/k-1/n),center[1]+(y-cv.clientHeight/2)*(1/k-1/n)];k=n;draw()
+}
+let fingers=new Map(),drag=false,base
+const gesture=()=>{let [a,b]=[...fingers.values()];return b?[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])]:a}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.offsetX,e.offsetY]);base=gesture();drag=fingers.size>1}
+cv.onpointermove=e=>{if(!fingers.has(e.pointerId))return
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ fingers.set(e.pointerId,[e.offsetX,e.offsetY]);let a=gesture()
+ if(!drag&&Math.hypot(a[0]-base[0],a[1]-base[1])<5)return
+ drag=true;center[0]-=(a[0]-base[0])/k;center[1]-=(a[1]-base[1])/k
+ zoom(base[2]&&a[2]?a[2]/base[2]:1,a[0],a[1]);base=a}
+cv.onpointercancel=cv.onpointerup=e=>{
+ if(!drag&&e.type==='pointerup'){
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ let dist=18,id='';for(let [x,y,key] of hits){let n=Math.hypot(e.offsetX-x,e.offsetY-y);if(n<dist){dist=n;id=key}}
+ choose(id,false)}
+ fingers.delete(e.pointerId);base=gesture();render()}
+cv.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?.8:1.25,e.offsetX,e.offsetY)}
+new ResizeObserver(draw).observe(cv)
+$('plus').onclick=()=>zoom(1.5);$('minus').onclick=()=>zoom(1/1.5)
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+$('home').onclick=()=>{if(data){center=[data.px,data.py];k=.018;render()}}
+$('fit').onclick=()=>{if(!edges.length)return
+ let xs=edges.map(e=>e.p[0]),ys=edges.map(e=>e.p[1]),x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y
+ center=[x+w/2,y+h/2];k=.83*Math.min(cv.clientWidth/(w||1),cv.clientHeight/(h||1));render()}
+$('labels').onclick=()=>{$('labels').classList.toggle('on',showNames=!showNames);draw()}
+$('fleet').onclick=()=>{$('fleet').classList.toggle('on',showCars=!showCars);draw()}
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+$('search').oninput=render
+for(let [id,t] of Object.entries({signals:'S',turns:'J',cars:'V'}))$(id).onclick=()=>{tab=t;for(let b of ['signals','turns','cars'])$(b).classList.toggle('on',id===b);render()}
+async function fresh(w){
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ let d=await api({ctc:true});if(d.world!==w)throw Error('场景已变化')
+ upd(d)
+}
+async function change(r,action,value){
+ const w=world
+ let reply=await api({radius:0,world:w,key:r[1],id:r[2],action,value})
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ if(reply.world!==w)throw Error('场景变化')
+ await fresh(w)
+ const x=get(r[1])
+ if(!x||x[2]!==r[2]||x[16]!==r[16]||(action==='toggle'&&x[4]===value)||(action==='aspect'&&(x[3]!==value||x[11]&&x[11]!==value)))throw Error('回读未确认 '+nameOf(r))
+ return reply.msg
+}
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+async function run(fn){
+ if(busy||!ok)return
+ busy=true;render()
+ try{await fn()}catch(e){report(e.message+' · 请核对现场，已执行操作不会自动撤销')}
+ finally{busy=false;render()}
+}
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+function single(action,value){
+ const id=sel,w=world,ref=get(id)
+ run(async()=>{
+  await fresh(w);let r=get(id)
+  if(!r||r[2]!==ref[2]||r[16]!==ref[16]||r[4]!==ref[4])throw Error('设备状态变化')
+  if(value==='Clear'&&data.occupation[id]>0)throw Error('进路占用')
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+  report(await change(r,action,value))
+ })
+}
+let reading=false
+async function refresh(){
+ if(busy||reading)return
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ reading=true
+ try{
+  let d=await api({ctc:true})
+  if(busy)return
+  upd(d)
+  if(d.route==='FrontendLevel'){report('请进入线路');return}
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+  if(!graph){
+   for(let n=0;n<100&&!busy;n++){
+    let a=await api({ctc:'map'})
+    if(a.world!==world||busy)return
+    if(a.loading){report('正在加载轨道 · 剩余 '+a.loading);continue}
+    if(!a.links.length||a.links.length!==a.rails.length)throw Error('轨道尚未就绪')
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+    index(a);upd(a);report('已加载 '+edges.length+' 段轨道 · 选择设备开始');break
+   }
+  }
+ }catch(e){ok=false;$('stats').textContent='回读中断';report(e.message);render()}
+ finally{reading=false}
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+}
+async function loop(){await refresh();setTimeout(loop,document.hidden?5000:Math.min(4000,Math.max(900,(data?.cost||0)*10)))}
+loop()
+</script></html>

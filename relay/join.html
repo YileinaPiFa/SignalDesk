@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SignalDesk · 远程调度</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at top,#142f42,#060f18 74%);color:#e5f2f7;font:15px system-ui,"Microsoft YaHei";display:grid;place-items:center}main{width:min(430px,94vw);padding:28px;background:#0c1925;border:1px solid #294051;border-radius:18px;box-shadow:0 20px 80px #030a11}b{color:#58deb8;font:600 14px monospace;letter-spacing:2px}h1{font-size:27px;margin:18px 0 6px}p,small{color:#9eb6c5;line-height:1.7}label{display:block;margin-top:18px}button,input{width:100%;padding:13px;border:1px solid #355267;border-radius:8px;margin-top:7px;color:white;background:#112536;font-size:16px}#code{font:600 22px monospace;letter-spacing:2px}button{background:#5fe1bd;color:#082128;font-weight:bold;margin-top:24px;cursor:pointer}button:disabled{opacity:.6}#msg{color:#ffd376}svg{width:100%;margin-top:22px}
+</style>
+<main><b>SIGNALDESK　/　REMOTE</b><svg viewBox="0 0 360 48" fill="none" stroke="#43637b" stroke-width="2"><path d="M0 8H360M0 40H360M60 40L116 8M200 8L256 40"/><path d="M0 40H60L116 8H200L256 40H360" stroke="#5fe1bd"/><g fill="#5fe1bd"><circle cx="60" cy="40" r="5"/><circle cx="200" cy="8" r="5"/></g></svg>
+<h1>远程调度</h1><p>向司机索取配对码。对方同意后，你将进入调度地图。</p>
+<form><label>12 位配对码<input id="code" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="0000 0000 0000" required></label>
+<label>调度员昵称<input id="name" autocomplete="off" maxlength="24" placeholder="对方将看到此名称" required></label><button>申请控制</button></form>
+<p id="msg" role="status"></p><small>仅限游戏调度 · 不共享桌面、文件或键盘鼠标</small></main>
+<script>
+const $=id=>document.getElementById(id)
+async function post(path,d,key=''){
+ const res=await fetch(path,{method:'POST',headers:{'X-Desk':'1','Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify(d)})
+ if(res.status===410)throw Error('申请已拒绝、过期或对方离线')
+ let result=await res.json();if(!res.ok)throw Error(result.error);return result
+}
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault()
+ const b=document.querySelector('button'),code=$('code').value.replace(/[ -]/g,'')
+ if(!/^\d{12}$/.test(code))return $('msg').textContent='请输入 12 位配对码'
+ if(b.disabled)return
+ b.disabled=true;document.querySelector('form').hidden=true;$('msg').textContent='正在申请远程调度…'
+ try{
+  let {token,check}=await post('/join',{code,name:$('name').value})
+  $('msg').textContent='等待司机确认 · 核对标识 '+check
+  for(let i=0;i<48;i++){
+   await new Promise(r=>setTimeout(r,1000))
+   if((await post('/status',{},token)).active){sessionStorage.setItem('deskGuest',token);location.replace('/map');return}
+  }
+  throw Error('申请超时，请重新索取配对码')
+ }catch(err){$('msg').textContent=err.message;b.disabled=false;document.querySelector('form').hidden=false}
+}
+const invite=new URLSearchParams(location.hash.slice(1)).get('join')
+if(invite!==null){
+ history.replaceState(null,'','/')
+ if(/^[0-9]{12}$/.test(invite)){
+  $('code').value=invite
+  $('name').value='受邀调度员'
+  const submit=()=>document.querySelector('form').requestSubmit()
+  if(document.prerendering)document.addEventListener('prerenderingchange',submit,{once:true})
+  else submit()
+ }else $('msg').textContent='邀请链接不完整，请重新复制或手动配对'
+}
+</script></html>

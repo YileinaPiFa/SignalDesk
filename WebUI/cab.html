@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>146.2 · 驾驶控制</title>
+<!-- 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558 -->
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:900px;padding:24px 16px;background:#0a111b;color:#ecf3ff;font:15px system-ui,"Microsoft YaHei";font-variant-numeric:tabular-nums}
+header,.row,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}a,output,#status{color:#68ebd1}h1{font-size:21px}h2{font-size:17px;margin:0 0 12px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px}article,section{background:#141f2e;border:1px solid #29384b;border-radius:16px;padding:20px}section{justify-content:space-between;background:linear-gradient(115deg,#103638,#142339);margin:12px 0}strong{font-size:48px}b{font-size:21px}p,small{color:#b1c1d4;line-height:1.6}small{display:block}input{width:100%;accent-color:#62e4ca;margin:15px 0;height:26px}button{background:#263853;color:inherit;cursor:pointer;border:1px solid #425878;border-radius:9px;font:inherit;padding:11px 15px}button:first-child{color:#092520;background:#67e4c9;border-color:transparent}button:disabled{opacity:.38;cursor:default}#message{min-height:24px;color:#ffd28a}output{font-weight:600}a{text-decoration:none}
+</style>
+<header><h1>DB BR 146.2　驾驶控制</h1><a href="/" target="_blank" rel="noopener">调度地图 ↗</a></header>
+<div id="status">正在读取驾驶室…</div>
+<!-- 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558 -->
+<section><div><small>速度 · km/h</small><strong id="speed">—</strong></div><div><small>加速度 · m/s²</small><b id="acc">—</b></div><div><small>牵引手柄</small><b id="th">—</b></div><div><small>列车制动 / 电制动</small><b id="br">—</b></div></section>
+<p id="message" role="status">进入驾驶座后可操作。滑动只预选，点击按钮才写入。</p>
+<main>
+<article><h2>牵引输出　<output id="powVal"></output></h2>
+<input aria-label="牵引百分比" type="range" id="pow" value="0" step="5">
+<div class="row"><button id="apply">设置牵引</button><button id="off">关闭牵引</button></div>
+<!-- 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558 -->
+<p>直接操作当前驾驶端的手柄。制动、牵引封锁和供电状态仍会影响起步。</p></article>
+<article><h2>AFB 目标　<output id="targetVal"></output></h2>
+<input aria-label="目标速度" type="range" id="target" min="0" max="160" step="5" value="0">
+<div class="row"><button id="set">设定速度</button><button id="enable">开启 AFB</button><button id="disable">关闭</button></div>
+<p id="afb">等待回读</p><small>AFB 启用后调低目标可能触发制动。最高预选 160 km/h。</small></article>
+<article><h2>加速度辅助　<output id="capVal"></output></h2>
+<!-- 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558 -->
+<input aria-label="加速度上限" type="range" id="cap" min="0.1" max="1.5" step="0.1" value="0.6">
+<div class="row"><button id="limit">启用减牵引</button></div>
+<p>实测加速度超过预选值时分步减小牵引。不会加大牵引或施加制动，响应有延迟。页面隐藏或断线即停止，手柄留在最后位置。</p></article>
+<article><h2>道岔防脱轨</h2><p id="guardState">等待读取设置</p>
+<div class="row"><button id="protect">开启保护</button><button id="normal">关闭保护</button></div>
+<p>更改游戏的全局道岔设置。弯道防侧翻、解除车辆极速和强制运行尚未接入。</p></article>
+<!-- 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558 -->
+</main>
+<script>
+const $=id=>document.getElementById(id),say=s=>$('message').textContent=s
+let d,last,limited=false,busy=false,timer,acc=0
+for(let [id,unit] of [['pow',' %'],['target',' km/h'],['cap',' m/s²']]){
+ let el=$(id);el.oninput=()=>$(id+'Val').textContent=el.value+unit;el.oninput()
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+}
+function buttons(){
+ for(let b of document.querySelectorAll('button'))b.disabled=!d||!!d.derail||busy&&b.id!=='limit'
+ $('limit').textContent=limited?'停止减牵引':'启用减牵引'
+}
+async function update(op,value){
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ if(busy||op&&!d)return
+ clearTimeout(timer);busy=true
+ if(op){buttons();say('正在等待游戏确认…')}
+ let next=null
+ try{
+ let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Desk':'1'},body:JSON.stringify({cab:true,op,value,world:d?.world,seat:d?.seat}),signal:AbortSignal.timeout(7000)})
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ let a=await r.json()
+ if(!a.seat)throw Error(a.error||'未找到驾驶座')
+ let now=performance.now(),v=Math.abs(a.velocity)
+ if(!d&&!op)say("已读取驾驶室，滑动预选后点击按钮应用。");if(!d||a.seat!==d.seat||a.world!==d.world){
+  limited=false;last=null
+  for(let [id,n] of [['pow',a.power],['target',a.afb]]){$(id).value=n;$(id).oninput()}
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ }
+ let dt=last?(now-last.time)/1000:0
+ acc=dt>.15&&dt<2?(v-last.v)/dt:0
+ if(dt>2||a.derail||a.confirmed===false||document.hidden)limited=false
+ if(limited&&Math.abs(d.power-a.power)>2&&!op){limited=false;say('检测到手柄变化，辅助已停止')}
+ last={time:now,v};d=a
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ $('status').textContent=a.derail?'列车已脱轨':(a.side==='F'?'前端':'后端')+'驾驶室 · 已连接'
+ $('speed').textContent=(v*3.6).toFixed(1);$('acc').textContent=dt?acc.toFixed(2):'—'
+ $('th').textContent=a.lever;$('br').textContent=a.brake+' / '+a.dynamic
+ $('afb').textContent='开关'+(a.cruise?'已开启':'已关闭')+' · 手柄 '+a.afb+' km/h'
+ $('guardState').textContent=a.guard?'已开启':'已关闭'
+ if(op)say(a.confirmed?'游戏已确认设置':'手柄回读不符，请检查驾驶室')
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+ if(limited&&a.power>0&&acc>+$('cap').value+.04&&!op)next=Math.max(0,Math.round(a.power)-10)
+ }catch(e){d=last=null;limited=false;$('status').textContent='未连接 · 请在 BR 146.2 驾驶座就座';say(e.message);for(let id of ['speed','acc','th','br','afb','guardState'])$(id).textContent='—'}
+ finally{busy=false;buttons();timer=setTimeout(()=>next!==null&&limited&&!document.hidden?update('power',next):update(),next!==null?20:d?350:1500)}
+}
+for(let [id,op,val] of [['apply','power','pow'],['off','power',0],['set','afb','target'],['enable','cruise',1],['disable','cruise',0],['protect','guard',1],['normal','guard',0]]){
+ $(id).onclick=()=>{if(!busy){limited=false;update(op,typeof val==='string'?+$(val).value:val)}}
+// 本程序完全免费，如果你花钱购买请立刻退款举报，官方QQ群1819902558
+}
+$('limit').onclick=()=>{limited=!limited;buttons();say(limited?'加速度辅助已开启':'辅助已停止')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&limited){limited=false;buttons();say('页面已隐藏，辅助已停止')}})
+buttons();update()
+</script></html>
