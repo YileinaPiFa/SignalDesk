@@ -1,4 +1,4 @@
-# SignalDesk · Stellpult für Train Sim World 6 und 7
+# SignalDesk · Train Sim World 6 & 7 (TSW6 / TSW7) · Stellwerk-Mod für Signale und Weichen
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **Deutsch** · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md)
 
@@ -72,3 +72,7 @@ Im Projektstamm unter Windows mit dem x64-C#-Compiler für .NET Framework 4.x au
 [Stellpult für Train Sim World 6 und 7](SignalDesk-Source/README.md) · [Node.js](relay/README.txt)
 
 Lokal mit Node.js 20+ und node relay/server.cjs testen. Für den Betrieb Domain, Zertifikatspfade und Clientadresse anpassen. Verwaltungsport privat halten.
+
+---
+
+TSW 修改器 · 模拟火车世界修改器 · 模拟列车世界修改器 · TrainSimWorld · TSW 6 · TSW 7 · trainsimwordl

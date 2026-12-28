@@ -1,4 +1,4 @@
-# SignalDesk · Painel de controle para Train Sim World 6 e 7
+# SignalDesk · Train Sim World 6 e 7 (TSW6 / TSW7) · Mod de controle de sinais e desvios
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · **Português (Brasil)** · [Русский](README.ru.md)
 
@@ -72,3 +72,7 @@ Execute na raiz no Windows com o compilador C# x64 do .NET Framework 4.x. Cada c
 [Painel de controle para Train Sim World 6 e 7](SignalDesk-Source/README.md) · [Node.js](relay/README.txt)
 
 Teste com Node.js 20+ e node relay/server.cjs. Ajuste domínio, caminhos dos certificados e endereço do cliente antes de publicar. Mantenha a porta de administração privada.
+
+---
+
+TSW 修改器 · 模拟火车世界修改器 · 模拟列车世界修改器 · TrainSimWorld · TSW 6 · TSW 7 · trainsimwordl

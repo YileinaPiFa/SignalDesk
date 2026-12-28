@@ -1,6 +1,8 @@
-# SignalDesk · Train Sim World 6 / 7 調度台
+# SignalDesk · 模擬火車世界修改器 · Train Sim World 6 / 7（TSW6 / TSW7）
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **繁體中文** · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md)
+
+**TSW 轉轍器與號誌修改器**，支援《模擬列車世界》全線地圖、A* 進路規劃與遠端調度。
 
 **[▶ 觀看實機示範 · Bilibili](https://www.bilibili.com/video/BV1jFSGzvETS/)**
 
@@ -72,3 +74,7 @@ SignalDesk/
 [Train Sim World 6 / 7 調度台](SignalDesk-Source/README.md) · [Node.js](relay/README.txt)
 
 使用 Node.js 20+ 執行 node relay/server.cjs 測試。對外部署須修改網域、憑證路徑及用戶端網址，請勿公開管理連接埠。
+
+---
+
+TSW 修改器 · 模拟火车世界修改器 · 模拟列车世界修改器 · TrainSimWorld · TSW 6 · TSW 7 · trainsimwordl

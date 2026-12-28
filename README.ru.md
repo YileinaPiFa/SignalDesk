@@ -1,4 +1,4 @@
-# SignalDesk · Пульт диспетчера для Train Sim World 6 и 7
+# SignalDesk · Train Sim World 6 и 7 (TSW6 / TSW7) · Мод управления сигналами и стрелками
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · **Русский**
 
@@ -72,3 +72,7 @@ SignalDesk/
 [Пульт диспетчера для Train Sim World 6 и 7](SignalDesk-Source/README.md) · [Node.js](relay/README.txt)
 
 Для проверки запустите node relay/server.cjs с Node.js 20+. Перед публикацией измените домен, пути сертификатов и адрес подключения клиента. Не открывайте порт управления для внешнего доступа.
+
+---
+
+TSW 修改器 · 模拟火车世界修改器 · 模拟列车世界修改器 · TrainSimWorld · TSW 6 · TSW 7 · trainsimwordl

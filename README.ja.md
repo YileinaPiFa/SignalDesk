@@ -1,4 +1,4 @@
-# SignalDesk · Train Sim World 6 / 7 運行指令パネル
+# SignalDesk · Train Sim World 6 / 7（TSW6 / TSW7）信号・分岐器操作 MOD
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **日本語** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md)
 
@@ -72,3 +72,7 @@ Windows のプロジェクトルートで .NET Framework 4.x x64 C# コンパイ
 [Train Sim World 6 / 7 運行指令パネル](SignalDesk-Source/README.md) · [Node.js](relay/README.txt)
 
 Node.js 20+ で node relay/server.cjs を実行してテストします。公開時はドメイン、証明書パス、接続先を変更し、管理ポートは非公開にしてください。
+
+---
+
+TSW 修改器 · 模拟火车世界修改器 · 模拟列车世界修改器 · TrainSimWorld · TSW 6 · TSW 7 · trainsimwordl

@@ -1,6 +1,8 @@
-# SignalDesk · Dispatch panel for Train Sim World 6 and 7
+# SignalDesk · Train Sim World 6 & 7 (TSW6 / TSW7) · Signal and switch control mod
 
 **English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md)
+
+**TSW 修改器 · 模拟火车世界 / 模拟列车世界** — Control signals, set switches and plan routes on a live map in Train Sim World.
 
 **[▶ Watch the gameplay demo · Bilibili](https://www.bilibili.com/video/BV1jFSGzvETS/)**
 
@@ -72,3 +74,7 @@ Run the following command from the repository root on Windows with the 64-bit .N
 [Dispatch panel for Train Sim World 6 and 7](SignalDesk-Source/README.md) · [Node.js](relay/README.txt)
 
 For a local relay test, run `node relay/server.cjs` with Node.js 20 or later. For public deployment, update the domain, certificate paths and client endpoint. Keep the game PC’s management port private.
+
+---
+
+TSW 修改器 · 模拟火车世界修改器 · 模拟列车世界修改器 · TrainSimWorld · TSW 6 · TSW 7 · trainsimwordl

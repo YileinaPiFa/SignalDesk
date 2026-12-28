@@ -1,4 +1,4 @@
-# SignalDesk · Poste d’aiguillage pour Train Sim World 6 et 7
+# SignalDesk · Train Sim World 6 et 7 (TSW6 / TSW7) · Mod de commande des signaux et aiguillages
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · **Français** · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md)
 
@@ -72,3 +72,7 @@ Exécutez à la racine sous Windows avec le compilateur C# x64 de .NET Framework
 [Poste d’aiguillage pour Train Sim World 6 et 7](SignalDesk-Source/README.md) · [Node.js](relay/README.txt)
 
 Testez avec Node.js 20+ et node relay/server.cjs. Pour le déploiement, adaptez le domaine, les chemins des certificats et l’adresse du client. Gardez le port de gestion privé.
+
+---
+
+TSW 修改器 · 模拟火车世界修改器 · 模拟列车世界修改器 · TrainSimWorld · TSW 6 · TSW 7 · trainsimwordl
